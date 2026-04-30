@@ -47,7 +47,7 @@ void Pipeline::poll_loop() {
     // Build column names from PID table
     std::vector<std::string> col_names;
     col_names.reserve(pids.size());
-    for (const auto& p : pids) col_names.push_back(p.name);
+    for (const auto& p : pids) col_names.emplace_back(p.name);
 
     BatchBuilder builder(col_names);
 

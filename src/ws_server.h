@@ -7,6 +7,7 @@
 #include <memory>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace obd {
@@ -31,7 +32,7 @@ public:
     void broadcast_binary(const uint8_t* data, size_t len);
 
     // Set the HTML content to serve on GET /
-    void set_index_html(std::string html);
+    void set_index_html(std::string_view html);
 
     // Set callback invoked when a text message is received from a client
     void set_on_command(std::function<void(const std::string&)> cb);
@@ -62,7 +63,7 @@ private:
     bool has_pending_ = false;
 
     // Index HTML content
-    std::string index_html_;
+    std::string_view index_html_;
 
     // Command callback
     std::function<void(const std::string&)> on_command_;
