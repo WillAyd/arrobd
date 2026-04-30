@@ -16,7 +16,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y meson ninja-build python3-pip
 
       - name: Setup build
-        run: meson setup builddir -Dmock_mode=true
+        run: meson setup builddir -Dmock_mode=true -Dtests=enabled
 
       - name: Build
         run: meson compile -C builddir
