@@ -1,6 +1,9 @@
 project('arrowbd2', 'cpp', 'c',
   version : '0.1.0',
-  default_options : ['cpp_std=c++23', 'warning_level=2'])
+  default_options : ['cpp_std=c++23', 'warning_level=2'],
+  license: 'Apache 2.0',
+  meson_version: '>=0.58.0',
+)
 
 arrow_dep = dependency('arrow')
 lws_dep = dependency('libwebsockets')
@@ -27,4 +30,6 @@ executable('arrowbd2', src,
   cpp_args : mock_mode ? ['-DARROWBD2_MOCK=1'] : [],
 )
 
-subdir('test')
+if get_option('tests').enabled()
+  subdir('test')
+endif
