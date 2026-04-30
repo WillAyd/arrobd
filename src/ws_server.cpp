@@ -151,7 +151,6 @@ static const struct lws_http_mount http_mount = {
 
 WsServer::WsServer(const Options& opts) : opts_(opts) {
     struct lws_context_creation_info info {};
-    info.port = opts_.port;
     info.protocols = protocols;
     info.mounts = &http_mount;
     info.user = this;
@@ -159,7 +158,15 @@ WsServer::WsServer(const Options& opts) : opts_(opts) {
     // Suppress most lws logging
     lws_set_log_level(LLL_ERR | LLL_WARN, nullptr);
 
-    context_ = lws_create_context(&info);
+    constexpr int kMaxPortAttempts = 16;
+    for (int attempt = 0; attempt < kMaxPortAttempts; ++attempt) {
+        info.port = opts_.port + attempt;
+        context_ = lws_create_context(&info);
+        if (context_) {
+            opts_.port = info.port;
+            return;
+        }
+    }
 }
 
 WsServer::~WsServer() {
