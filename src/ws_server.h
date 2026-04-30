@@ -22,6 +22,10 @@ public:
     explicit WsServer(const Options& opts);
     ~WsServer();
 
+    // The actual port the server bound to (may differ from the requested
+    // port if it was in use and auto-increment kicked in).
+    int port() const { return opts_.port; }
+
     // Run the event loop (blocking, call from dedicated thread or main)
     void run();
 

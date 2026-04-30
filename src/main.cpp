@@ -291,6 +291,11 @@ int main(int argc, char* argv[]) {
     ws_opts.port = port;
     obd::WsServer server(ws_opts);
     server.set_index_html(INDEX_HTML);
+    const int bound_port = server.port();
+    if (bound_port != port) {
+        std::cerr << "Port " << port << " was in use; using " << bound_port
+                  << " instead\n";
+    }
 
     // Install signal handler (needs server pointer)
     g_server = &server;
@@ -319,8 +324,8 @@ int main(int argc, char* argv[]) {
         }
     });
 
-    std::cerr << "Starting arrobd on port " << port << "\n";
-    std::cerr << "Open http://localhost:" << port << " in your browser\n";
+    std::cerr << "Starting arrobd on port " << bound_port << "\n";
+    std::cerr << "Open http://localhost:" << bound_port << " in your browser\n";
 
     // Start OBD polling thread
     pipeline.start();
