@@ -193,7 +193,7 @@ void WsServer::broadcast_binary(const uint8_t* data, size_t len) {
     }
 }
 
-void WsServer::set_index_html(std::string html) { index_html_ = std::move(html); }
+void WsServer::set_index_html(std::string_view html) { index_html_ = html; }
 
 void WsServer::set_on_command(std::function<void(const std::string&)> cb) {
     on_command_ = std::move(cb);
