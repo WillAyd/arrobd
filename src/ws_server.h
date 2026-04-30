@@ -31,8 +31,7 @@ public:
     // Thread-safe: queue binary data for broadcast to all WS clients
     void broadcast_binary(const uint8_t* data, size_t len);
 
-    // Set the HTML content to serve on GET /. Stores a non-owning view; the
-    // backing storage must outlive the server.
+    // Set the HTML content to serve on GET /
     void set_index_html(std::string_view html);
 
     // Set callback invoked when a text message is received from a client
@@ -63,7 +62,7 @@ private:
     size_t pending_payload_len_ = 0;
     bool has_pending_ = false;
 
-    // Index HTML content (non-owning; backing storage must outlive the server)
+    // Index HTML content
     std::string_view index_html_;
 
     // Command callback
