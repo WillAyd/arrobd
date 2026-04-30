@@ -2,6 +2,9 @@
 builddir*/
 build/
 
+# Git worktrees
+.worktrees/
+
 # Meson wrap downloaded sources
 subprojects/apache-arrow-*/
 subprojects/libwebsockets-*/
